@@ -1,0 +1,11 @@
+			$ 24.0 must be loaded at TTSS 3000 (1920)
+			$ 11.6_12.6 must be loaded at TTSS 4000 (2560)
+;0002500'	$ Load at TTSS 2500 (1600)
+/0002500'	$ Offset addresses from TTSS 2500 (1600)
+XR3000'		$ +0 Plant address
+XU3000'		$ +1 Jump into FPIS
+C0006'		$ +2 Dump acc at +7 and zero it
+XP0000'		$ +3 Print FP acc
+XE0000'		$ +4 Exit FPIS
+XZ0000'		$ +5 Machine halt
+XZ0000'		$ +6 Somewhere safe to dump acc

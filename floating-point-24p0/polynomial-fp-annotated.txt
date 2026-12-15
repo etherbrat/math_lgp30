@@ -1,0 +1,41 @@
+			$ LGP-30 Subroutine Manual
+			$ Floating Point Interpretive System (Program 24.0)
+			$ Illustrative example
+			$ with annotations which must be stripped before loading
+			$ Compute A4*x^4 + A3*x^3 + A2*x^2 + A1*x + A0
+			$ as (((A4*x + A3)*x + A2)*x + A1)*x + A0
+			$ The FPIS (24p0) must be loaded at TTSS 3000
+			$ The I/O routines (11p6_12p6) must be loaded at TTSS 4000
+			$ The input data must be loaded at TTSS 2004
+			$ Program input codes
+;0002500'   $ Load at TTSS 2500
+/0002500'   $ Offset from TTSS 2500
+			$ Program
+xr3000'     $ (0) special instruction to enter FPIS at TTSS 3000
+xu3000'     $ (1) special instruction to enter FPIS at TTSS 3000
+xi0000'     $ (2) read x and coefficients
+e0017'      $ (3) addr acc <- 2005 
+y0006'      $ (4) plant address in 6
+b0013'      $ (5) bring running sum
+xa0000'     $ (6) add (modified addr)
+xi0001'     $ (7) addr acc += 1
+y0006'      $ (8) plant address in 6
+xz2010'     $ (9) skip if at end of list
+u0014'      $ (10) jump
+xp0000'     $ (11) print result
+xe0000'     $ (12) exit FPIS
+xz0000'     $ (13) initialised to zero, doubles as stop instr
+xu0000'     $ (14) acc <-> M (in this case acc -> M)
+xm2004'     $ (15) acc <- M * x
+u0006'      $ (16) loop to next coefficient
+xz2005'     $ (17) absolute address of first coefficient
+			$ Data
++072004'    $ prefix - decimal position and load address
+1090000'    $ (2004) x value
+120000'     $ (2005) A0 value (* x^4)
+340000'     $ (2006) A1 value (* x^3)
+560000'     $ (2007) A2 value (* x^2)
+780000'     $ (2008) A3 value (* x)
+900000'     $ (2009) A4 value
+-0000000'   $ suffix - minus zero
+'			$ end with a conditional stop

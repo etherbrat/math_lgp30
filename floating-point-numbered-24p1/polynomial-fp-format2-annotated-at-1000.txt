@@ -1,0 +1,37 @@
+$ Program input codes
+;0001000’	$ Load here TTSS 1000
+/0001000’	$ Offset from here TTSS 1000
+$ ERFP will be loaded at TTSS 3500
+$ Data will be loaded at TTSS 1104
+$ Program code
+xR3500’	    $ (0) Special instruction to enter 24.1 (plant return address)
+xU3500’	    $ (1) Special instruction to enter 24.1 (jump in)
+xI0000’	    $ (2) Read input values to into 1104 …
+E0018’	    $ (3) Addr.ac from +18  (first coefficient)
+Y0006’	    $ (4) Addr.ac to +6 (coefficient address)
+800B0013’	$ (5) Bring from +13 (zero)
+800A0000’	$ (6) (Modified address) Add coefficient
+80xI0002’	$ (7) Increment address accumulator (2 words per value)
+Y0006’	    $ (8) Addr.ac to +6 (new coefficient address)
+xZ1116’	    $ (9) Addr.ac at 1116 – finished?
+U0015’	    $ (10) Not finished: Continue at +15
+xP0000’	    $ (11) Finished: Print result
+xE0000’	    $ (12) Exit from 24.1
+xZ0000’	    $ (13) Zero (initial value of result) and Halt (native instruction)
+xZ0000’	    $ (14) Zero (initial value of result)
+xU0000’	    $ (15) Transfer A/ac to M-register
+80xM1104’	$ (16) Multiply by contents of 1104 (result)
+U0006’	    $ (17) Proceed to next coefficient
+xZ1106’	    $ (18) Address part is 1104 + 2 (first coefficient)
+.0001000’		$ Start here
+’		        $ Blank
+$ Data
+80001104'           $ prefix - load address
++1090000'00+09'    $ (1104) x
++0120000'00+09'    $ (1106) a4
++0340000'00+09'    $ (1108) a3
++0560000'00+09'    $ (1110) a2
++0780000'00+09'    $ (1112) a1
++0900000'00+09'    $ (1114) a0
+exit'               $ suffix
+

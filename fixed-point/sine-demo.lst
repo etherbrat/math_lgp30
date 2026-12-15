@@ -1,0 +1,90 @@
+
+Pass 1
+Line Statement                                Locn Opcode Addr  T  S          Dec Sex       Hex      
+---- ---------                                ---- ------ ----  -  -          --- ---       ---      
+   1 ; sine-demo.asm                          
+   2 ; Demonstration of Program 14.0, Sine-Co 
+   3 ; LGP-30 Subroutine Manual, 10-5-1960, P 
+   4 ; We'll input the argument with an .ated 
+   5 ; and read the result with .atqexamine   
+   6                                          
+   7     .equ sincos_addr 0t2000 ; load addre sincos_addr = 1280
+   8     .equ sin 0              ; relative a sin = 0
+   9     .equ cos 4              ; relative a cos = 4
+  10     .equ ret 49             ; relative a ret = 49
+  11                                          
+  12 .locn 500                   ; above the  locn =  500
+  13 start:                                   
+  14     b input_arg                          
+  15     r sincos_addr+ret       ; plant the  
+  16     u sincos_addr+sin       ; entry poin 
+  17     h result                             
+  18     z 0                     ; stop so th 
+  19     b input_arg                          
+  20     r sincos_addr+ret       ; plant the  
+  21     u sincos_addr+cos       ; entry poin 
+  22     h result                             
+  23     z 0                     ; stop so th 
+  24                                          
+  25 .locn 600                                locn =  600
+  26 input_arg:                               
+  27     .word 0                 ; input arg  
+  28 result:                                  
+  29     .word 0                 ; result wil 
+  30                                          
+  31     .locn sincos_addr       ; load addre locn = 1280
+  32                                          
+  33     .end start                           
+
+Symbol Table:
+------ ------
+sincos_addr  :         1280
+sin          :            0
+cos          :            4
+ret          :           49
+start        :          500
+input_arg    :          600
+result       :          601
+
+Pass 2
+Line Statement                                Locn Opcode Addr  T  S          Dec Sex       Hex      
+---- ---------                                ---- ------ ----  -  -          --- ---       ---      
+   1 ; sine-demo.asm                          
+   2 ; Demonstration of Program 14.0, Sine-Co 
+   3 ; LGP-30 Subroutine Manual, 10-5-1960, P 
+   4 ; We'll input the argument with an .ated 
+   5 ; and read the result with .atqexamine   
+   6                                          
+  11                                          
+  12 .locn 500                   ; above the  locn =  500
+  13 start:                                   
+  14     b input_arg                           500 b       600  9 24        67936 0001 0960 0001 0960
+  15     r sincos_addr+ret       ; plant the   501 r      1329 20 49       201924 0003 14j4 0003 14c4
+  16     u sincos_addr+sin       ; entry poin  502 u      1280 20  0       660480 000f 1400 000a 1400
+  17     h result                              503 h       601  9 25       788836 000j 0964 000c 0964
+  18     z 0                     ; stop so th  504 z         0  0  0            0 0000 0000 0000 0000
+  19     b input_arg                           505 b       600  9 24        67936 0001 0960 0001 0960
+  20     r sincos_addr+ret       ; plant the   506 r      1329 20 49       201924 0003 14j4 0003 14c4
+  21     u sincos_addr+cos       ; entry poin  507 u      1284 20  4       660496 000f 1410 000a 1410
+  22     h result                              508 h       601  9 25       788836 000j 0964 000c 0964
+  23     z 0                     ; stop so th  509 z         0  0  0            0 0000 0000 0000 0000
+  24                                          
+  25 .locn 600                                locn =  600
+  26 input_arg:                               
+  27     .word 0                 ; input arg   600                              0 0000 0000 0000 0000
+  28 result:                                  
+  29     .word 0                 ; result wil  601                              0 0000 0000 0000 0000
+  30                                          
+  31     .locn sincos_addr       ; load addre locn = 1280
+  32                                          
+  33     .end start                           Start: 500
+
+Symbol Table:
+------ ------
+sincos_addr  :         1280
+sin          :            0
+cos          :            4
+ret          :           49
+start        :          500
+input_arg    :          600
+result       :          601

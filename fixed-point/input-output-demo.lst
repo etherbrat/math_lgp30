@@ -1,0 +1,82 @@
+
+Pass 1
+Line Statement                                Locn Opcode Addr  T  S          Dec Sex       Hex      
+---- ---------                                ---- ------ ----  -  -          --- ---       ---      
+   1 ; Demonstration of Input Subroutine 11.2 
+   2 ; LGP-30 Subroutine Manual 10-5-1960, Pa 
+   3 ; and Output Subroutine 12.0a            
+   4 ; LGP-30 Subroutine Manual 10-5-1960, Pa 
+   5 ; This subroutine will load at 0t0500    
+   6 ; The input data must load at 0t0600     
+   7                                          
+   8     .equ input_addr 0t2000      ; load a input_addr = 1280
+   9     .equ input_ret 8            ; relati input_ret = 8
+  10     .equ output_addr 0t2300     ; load a output_addr = 1472
+  11     .equ output_ret 12          ; relati output_ret = 12
+  12                                          
+  13     .locn 0t0500                ; above  locn =  320
+  14 start:                                   
+  15     r input_addr+input_ret      ; plant  
+  16     u input_addr                ; entry  
+  17     b input_arg                 ; bring  
+  18     r output_addr+output_ret    ; plant  
+  19     u output_addr               ; entry  
+  20     .word shl(3,2)              ; code 3 
+  21     z 0                         ; done   
+  22                                          
+  23     .locn 0t0600                         locn =  384
+  24 input_arg:                               
+  25     .word 0                     ; input  
+  26                                          
+  27     .locn input_addr            ; input  locn = 1280
+  28     .locn output_addr           ; output locn = 1472
+  29                                          
+  30     .end start                           
+
+Symbol Table:
+------ ------
+input_addr   :         1280
+input_ret    :            8
+output_addr  :         1472
+output_ret   :           12
+start        :          320
+input_arg    :          384
+
+Pass 2
+Line Statement                                Locn Opcode Addr  T  S          Dec Sex       Hex      
+---- ---------                                ---- ------ ----  -  -          --- ---       ---      
+   1 ; Demonstration of Input Subroutine 11.2 
+   2 ; LGP-30 Subroutine Manual 10-5-1960, Pa 
+   3 ; and Output Subroutine 12.0a            
+   4 ; LGP-30 Subroutine Manual 10-5-1960, Pa 
+   5 ; This subroutine will load at 0t0500    
+   6 ; The input data must load at 0t0600     
+   7                                          
+  12                                          
+  13     .locn 0t0500                ; above  locn =  320
+  14 start:                                   
+  15     r input_addr+input_ret      ; plant   320 r      1288 20  8       201760 0003 1420 0003 1420
+  16     u input_addr                ; entry   321 u      1280 20  0       660480 000f 1400 000a 1400
+  17     b input_arg                 ; bring   322 b       384  6  0        67072 0001 0600 0001 0600
+  18     r output_addr+output_ret    ; plant   323 r      1484 23 12       202544 0003 1730 0003 1730
+  19     u output_addr               ; entry   324 u      1472 23  0       661248 000f 1700 000a 1700
+  20     .word shl(3,2)              ; code 3  325                             12 0000 000j 0000 000c
+  21     z 0                         ; done    326 z         0  0  0            0 0000 0000 0000 0000
+  22                                          
+  23     .locn 0t0600                         locn =  384
+  24 input_arg:                               
+  25     .word 0                     ; input   384                              0 0000 0000 0000 0000
+  26                                          
+  27     .locn input_addr            ; input  locn = 1280
+  28     .locn output_addr           ; output locn = 1472
+  29                                          
+  30     .end start                           Start: 320
+
+Symbol Table:
+------ ------
+input_addr   :         1280
+input_ret    :            8
+output_addr  :         1472
+output_ret   :           12
+start        :          320
+input_arg    :          384
